@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Senhas</title>
+
+    <link rel="stylesheet" href="senha.css">
+</head>
+
+<body class="body-tv">
+
+    <div class="container-painel">
+
+        <main id="painel-exibicao">
+            <div class="label">SENHA</div>
+
+            <div id="display-principal">
+                <span id="sigla">N</span><span id="numeroSenha">000</span>
+            </div>
+
+            <div class="guiche-box">
+                GUICHÊ <span id="numeroGuiche">00</span>
+            </div>
+            
+        </main>
+
+        <aside id="historico-lateral">
+            <h3>ÚLTIMAS CHAMADAS</h3>
+            <ul id="listaUl"></ul>
+        </aside>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC3dgxjUMNtVpuLFvPDWxv02dBUJ6_wm3M",
+            databaseURL: "https://sistema-de-senhas-f5696-default-rtdb.firebaseio.com", 
+            projectId: "sistema-de-senhas-f5696"
+        };
+        firebase.initializeApp(firebaseConfig);
+        var db = firebase.database();
+        </script>
+
+<script src="senha.js"></script>
+
+</body>
+
+</html>

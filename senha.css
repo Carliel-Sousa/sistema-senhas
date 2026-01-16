@@ -1,0 +1,215 @@
+/* =========================================
+   1. ESTILOS GERAIS (Comum a ambos)
+   ========================================= */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =========================================
+   2. TELA DA TV (index.html)
+   ========================================= */
+.body-tv {
+    background-color: #000;
+    color: #fff;
+}
+
+.container-painel {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    height: 100vh; /* Ocupa a tela toda */
+}
+
+#painel-exibicao {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-right: 4px solid #333;
+    background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+}
+
+.label-tv { font-size: 3vw; color: #aaa; letter-spacing: 10px; }
+
+.label{
+    font-size: 10vh;
+}
+
+#display-principal {
+    font-size: 25vw;
+    font-weight: 900;
+    line-height: 1;
+    color: #00ff00;
+    text-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.guiche-box {
+    font-size: 6vw;
+    background: #222;
+    padding: 10px 50px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+#numeroGuiche { color: #00eaff; }
+
+/* Histórico Lateral */
+#historico-lateral {
+    padding: 20px;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o título e a lista horizontalmente */
+}
+
+#historico-lateral h3 {
+    font-size: 2vw;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ffc107; /* Cor dourada para o título */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    width: 100%;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+
+#listaUl {
+    width: 100%;
+    list-style: none; /* REMOVE O PONTO (bullet) */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espaço entre as senhas no histórico */
+}
+
+#listaUl li {
+    background: #222; /* Fundo de cada item */
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around; /* Espalha a senha e o guichê */
+    align-items: center;
+    border-left: 8px solid #00eaff; /* Barrinha colorida lateral */
+    animation: slideIn 0.5s ease-out; /* Efeito ao aparecer */
+}
+
+#listaUl li strong {
+    font-size: 3vw; /* Senha grande no histórico */
+    color: #fff;
+}
+
+#listaUl li span {
+    font-size: 1.5vw; /* Texto "Guichê" menorzinho */
+    color: #aaa;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Animação suave para novas senhas entrando */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* =========================================
+   3. TELA DO ATENDENTE (atendente.html)
+   ========================================= */
+/* Estilo específico para a página do Atendente */
+.body-atendente {
+    background-color: #3c4147; /* Cinza claro suave */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.controles-painel {
+    background: #a58b8b;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 380px; /* Largura ideal para não ficar espalhado */
+    text-align: center;
+}
+
+/* Título */
+.controles-painel h2 {
+    margin-bottom: 1.5rem;
+    color: #1c1e21;
+    font-size: 1.5rem;
+}
+
+/* Box do Guichê */
+.campo-grupo {
+    background: #f7f8fa;
+    border: 1px solid #e4e6eb;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.campo-grupo label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #65676b;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.campo-grupo input {
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 1.5rem;
+    width: 80px;
+    text-align: center;
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* Botões */
+button {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+button:active { transform: scale(0.97); }
+
+.btn-n { background: #28a745; color: white; }
+.btn-p { background: #ffc107; color: #333; }
+.btn-rep { background: #6c757d; color: white; }
+.btn-r { 
+    background: transparent; 
+    color: #dc3545; 
+    border: 1px solid #dc3545; 
+    margin-top: 10px;
+    padding: 10px; /* Menor para não ter o mesmo destaque */
+}
+
+.btn-n:hover { background: #218838; }
+.btn-p:hover { background: #e0a800; }
+
+@keyframes flash {
+    0% { background-color: #e90808; }
+    50% { background-color: #333; }
+    100% { background-color: #eb0a0a; }
+}

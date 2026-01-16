@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Área do Atendente</title>
+    <link rel="stylesheet" href="senha.css">
+    
+</head>
+<body class="body-atendente">
+
+    <div class="controles-painel">
+        <h2>Atendimento</h2>
+        
+        <div style="margin-bottom: 20px;">
+
+            <label for="inputGuiche" style="display: block; font-weight: bold;">MEU GUICHÊ:</label>
+            <input type="number" id="inputGuiche" value="1" min="1" max="99" style="width: 100%; padding: 10px; font-size: 20px; text-align: center;">
+            
+        </div>
+
+        <button onclick="gerarSenha('N')" class="btn-n">PRÓXIMA NORMAL</button>
+        <button onclick="gerarSenha('P')" class="btn-p">PRÓXIMA PREFERENCIAL</button>
+        <button onclick="chamarNovamente()" class="btn-chamar">REPETIR SENHA</button>
+        <button type="button" onclick="resetarSistema()" class="btn-r">ZERAR TUDO</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+
+    <script>
+        // ATENÇÃO: Verifique se a URL começa com https:// e termina com .firebaseio.com
+        const firebaseConfig = {
+            apiKey: "AIzaSyC3dgxjUMNtVpuLFvPDWxv02dBUJ6_wm3M",
+            databaseURL: "https://sistema-de-senhas-f5696-default-rtdb.firebaseio.com", 
+            projectId: "sistema-de-senhas-f5696"
+        };
+
+        // Inicialização
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        function gerarSenha(tipo) {
+            // Soma +1 no contador do Firebase
+            db.ref('contadores/' + tipo).transaction((valor) => {
+                return (valor || 0) + 1;
+            }).then((res) => {
+                const guicheDigitado = document.getElementById('inputGuiche').value;
+                const guicheFormatado = guicheDigitado.toString().padStart(2, '0');
+
+                db.ref('chamadaAtual').set({
+                sigla: tipo,
+                numero: num,
+                guiche: guicheFormatado, // <--- TEM QUE SER A VARIÁVEL, SEM ASPAS
+                timestamp: Date.now()
+            });
+            }).catch(erro => console.error("Erro ao chamar senha:", erro));
+        }
+
+        function resetarSistema() {
+            if (confirm("Zerar todos os números?")) {
+                db.ref('/').set({
+                    contadores: { N: 0, P: 0 },
+                    chamadaAtual: { sigla: "-", numero: "000", guiche: "00" }
+                });
+            }
+        }
+    </script>
+
+    <script src="senha.js"></script>
+</body>
+</html>
